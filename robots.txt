@@ -1,0 +1,10 @@
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: *
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /agenticcommercesummit/

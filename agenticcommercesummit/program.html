@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <title>Program · Stanford Agentic Commerce Summit 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="https://www.stanford.edu">Stanford University</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="information.html">Information</a>
+        <a href="program.html" aria-current="page">Program</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Program</h1>
+    <p class="lede">Tuesday, January 26, 2027 · Tentative schedule, subject to change</p>
+    <ol class="schedule" id="schedule"></ol>
+    <noscript><p>Please enable JavaScript to view the program.</p></noscript>
+  </main>
+
+  <script src="schedule.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById("schedule");
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+
+      if (typeof SCHEDULE === "undefined") {
+        list.appendChild(el("li", "lede", "The program will be posted soon."));
+        return;
+      }
+
+      function clean(v) {
+        return typeof v === "string" && !/^\s*(tbd|tba|n\/a)?\s*$/i.test(v) ? v.trim() : "";
+      }
+
+      function minutes(t) {
+        var m = String(t || "").trim().match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i);
+        if (!m) return Infinity;
+        var h = +m[1], ap = (m[3] || "").toLowerCase();
+        if (ap === "pm" && h < 12) h += 12;
+        if (ap === "am" && h === 12) h = 0;
+        return h * 60 + +m[2];
+      }
+
+      function clock(mins) {
+        var h = Math.floor(mins / 60), m = mins % 60;
+        return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + " " + (h < 12 ? "AM" : "PM");
+      }
+
+      function person(p) {
+        if (typeof p === "string") p = { name: p };
+        if (!p || typeof p !== "object") return null;
+        var name = clean(p.name), title = clean(p.title), aff = clean(p.affiliation);
+        if (!name && !aff) return null;
+        return { main: name || aff, title: title, aff: name ? aff : "" };
+      }
+
+      function personItem(p, role) {
+        var li = el("li", role ? "person is-mod" : "person");
+        var top = el("div", "person-name", p.main);
+        if (role) top.appendChild(el("span", "role", role));
+        li.appendChild(top);
+        if (p.title) li.appendChild(el("div", "person-meta", p.title));
+        if (p.aff) li.appendChild(el("div", "person-meta affiliation", p.aff));
+        return li;
+      }
+
+      SCHEDULE
+        .map(function (s, i) { return { s: s, i: i, t: minutes(s.time) }; })
+        .sort(function (a, b) { return (a.t - b.t) || (a.i - b.i); })
+        .forEach(function (x) {
+          var s = x.s;
+          var li = el("li", s.break ? "session is-break" : "session");
+          li.appendChild(el("div", "time", isFinite(x.t) ? clock(x.t) : String(s.time || "")));
+
+          var body = el("div", "body");
+          var kind = clean(s.kind);
+          var title = clean(s.title);
+
+          if (kind) body.appendChild(el("p", "kind", kind));
+          body.appendChild(el("h2", (title || s.break) ? "title" : "title tba",
+                              title || (s.break ? "Break" : "Title to be announced")));
+
+          if (!s.break) {
+            var mods = [].concat(s.moderator || []).map(person).filter(Boolean);
+            var spks = [].concat(s.speakers || []).map(person).filter(Boolean);
+
+            if (mods.length || spks.length) {
+              var ul = el("ul", "people");
+              mods.forEach(function (p) { ul.appendChild(personItem(p, "Moderator")); });
+              spks.forEach(function (p) { ul.appendChild(personItem(p)); });
+              body.appendChild(ul);
+            } else {
+              var plural = /panel|talks|chat/i.test(kind);
+              body.appendChild(el("p", "tba tba-line", (plural ? "Speakers" : "Speaker") + " to be announced"));
+            }
+          }
+
+          var note = clean(s.note);
+          if (note) body.appendChild(el("p", "note", note));
+
+          li.appendChild(body);
+          list.appendChild(li);
+        });
+    })();
+  </script>
+</body>
+</html>
