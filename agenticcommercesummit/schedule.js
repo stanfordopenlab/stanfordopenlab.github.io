@@ -8,90 +8,110 @@ const SCHEDULE = [
     ]
   },
   {
-    time: "9:15",
-    kind: "Keynote",
-    title: "TBD",
+    time: "9:10",
+    kind: "Lightning Talk",
+    title: "Contract Engine",
     speakers: []
   },
   
   {
-    time: "9:45",
+    time: "9:25",
     kind: "Panel",
-    title: "Agentic Commerce Trust Layers",
-    moderator: { name: "", title: "", affiliation: "" },
+    title: "Agentic Commerce Payment Infrastructure",
+    moderator: { name: "TBA", title: "", affiliation: "" },
     speakers: [
-      { name: "Cherian Joseph", title: "Global Head of Product, Design and Trust", affiliation: "Amazon" },
-      { name: "Will Papper", title: "Director of Product (Agentic Payments)", affiliation: "Cloudflare" },
-      { name: "To Be Announced", title: "", affiliation: "Skyfire" },
+      { name: "TBA", title: "", affiliation: "NPCI" },
     ]
   },
 
-  { time: "10:45", title: "Break", break: true },
+  { time: "10:20", title: "Break", break: true },
+
   {
-    time: "11:00",
+    time: "10:35",
     kind: "Research Talk",
     title: "TBD",
     speakers: [
-      { name: "", title: "Professor", affiliation: "Stanford University" },
+      { name: "Marco Chiappetta", title: "Head of AI, QVAC", affiliation: "Tether" },
     ]
   },
+
   {
-    time: "11:15",
-    kind: "Panel",
-    title: "Payment Infrastructure",
-    moderator: { name: "Debo Dutta", title: "Chief AI Office", affiliation: "Nutanix" },
+    time: "11:05",
+    kind: "Fireside Chat",
+    title: "Future of Payments",
+    moderator: { name: "TBA", title: "", affiliation: "" },
     speakers: [
-      { name: "To Be Announced", title: "", affiliation: "Visa" },
-      { name: "Dilip Asbe", title: "", affiliation: "NPCI" },
-      { name: "To Be Announced", title: "", affiliation: "Circle" },
+      { name: "Jeff Weinstein", title: "Product Lead, Agentic Commerce", affiliation: "Stripe" }
     ]
   },
-  { time: "12:15", title: "Lunch", break: true },
+
   {
-    time: "13:30",
+    time: "11:45",
     kind: "Lightning Talks",
-    title: "Student Research",
+    title: "MS&E Research Showcase",
     moderator: { name: "Ashish Goel", title: "", affiliation: "Stanford University" },
     speakers: [
-      { name: "Karthikeya Battepati", title: "Contract Engine", affiliation: "Stanford CS" },
-      { name: "Bill Han", title: "Shopping Agent Alignment", affiliation: "Stanford CS" },
+      { name: "TBA", title: "Agentic Commerce", affiliation: "Stanford University" },
+      { name: "TBA", title: "Product Recommendation Alignment", affiliation: "Stanford CS" },
     ]
   },
+
+  { time: "12:05", title: "Lunch", break: true },
+
   {
-    time: "13:45",
-    kind: "Fireside Chat",
-    title: "TBD",
+    time: "13:10",
+    kind: "Lightning Talks",
+    title: "MS&E Grad Student/Postdoc Research",
+    moderator: { name: "TBA", title: "", affiliation: "Stanford University" },
     speakers: [
-      { name: "", title: "", affiliation: "" },
+      { name: "Suho Shin", title: "TBA", affiliation: "Motwani Postdoctoral Fellow, Management Science and Engineering, Stanford University" },
+      { name: "Xizhi Tan", title: "TBA", affiliation: "Motwani Postdoctoral Fellow, Management Science and Engineering, Stanford University" },
     ]
   },
+
   {
-    time: "14:30",
+    time: "13:40",
+    kind: "Panel",
+    title: "The Agentic Commerce Trust Layer",
+    moderator: { name: "", title: "", affiliation: "" },
+    speakers: [
+      { name: "Cherian Joseph", title: "Global Head of Product, Design and Trust - Agentic Commerce", affiliation: "Amazon" },
+      { name: "Cuy Scheffield ", title: "VP and Head of Crypto/Head of Visa Crypto Labs", affiliation: "Visa" },
+      { name: "To Be Announced", title: "", affiliation: "" },
+    ]
+  },
+
+  {
+    time: "14:35",
     kind: "Technical Talk",
-    title: "Privacy-Preserving Agentic Commerce",
+    title: "Benchmarking",
     speakers: [
       { name: "", title: "", affiliation: "" },
     ]
   },
-  { time: "14:45", title: "Break", break: true },
+
+  { time: "14:55", title: "Break", break: true },
+
   {
-    time: "15:00",
+    time: "15:10",
     kind: "Research Talk",
     title: "TBD",
     speakers: [
-      { name: "Amin Saberi", title: "", affiliation: "Stanford University" },
+      { name: "Ali Shazal", title: "Applied AI Lead and Claude Commerce Agents Project Lead", affiliation: "Anthropic" },
     ]
   },
+
   {
-    time: "15:15",
+    time: "15:35",
     kind: "Panel",
-    title: "Agentic Commerce",
-    moderator: { name: "Ruizhe Jia", title: "Assistant Professor", affiliation: "Stanford MS&E" },
+    title: "Future of Agentic Commerce",
+    moderator: { name: "", title: "", affiliation: "Stanford University" },
     speakers: [
-      { name: "Reena Patil", title: "Senior Vice President: Marketplace, Loyalty, & Ads", affiliation: "Expedia" },
-      { name: "To Be Announced", title: "", affiliation: "Stripe" },
-      { name: "To Be Announced", title: "", affiliation: "Coinbase" },
+      { name: "Reena Patil", title: "Senior Vice President: Marketplace, Loyalty, & Ads", affiliation: "Expedia Group" },
+      { name: "Will Papper ", title: "Director of Product, Emerging Technology & Incubation", affiliation: "Cloudflare" },
+      { name: "To Be Announced", title: "", affiliation: "" },
     ]
   },
-  { time: "16:15", title: "Reception & Networking", break: true },
+
+  { time: "16:30", title: "Reception & Networking", break: true },
 ];
